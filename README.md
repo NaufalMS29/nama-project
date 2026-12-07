@@ -1,34 +1,79 @@
-# REST API Sistem Informasi Penjualan - Warung Kepin
+<!--
+TEMPLATE README TUGAS BESAR PRAKTIKUM PBO A
 
-> **REST API Sistem Informasi Penjualan Warung Kepin** adalah layanan backend yang dibangun menggunakan framework Laravel. API ini berfungsi untuk mengelola operasional transaksi harian warung, meliputi autentikasi pengguna (Admin/Kasir), manajemen data kategori dan produk (inventaris), pencatatan transaksi penjualan, serta rekapitulasi laporan penjualan secara terstruktur dalam format JSON.
+Cara pakai:
+1. Salin file ini ke folder utama project, lalu ganti namanya menjadi README.md.
+2. Ganti semua teks dalam [kurung siku] dengan isi project kalian.
+3. Teks di dalam tanda komentar seperti ini adalah petunjuk. Tidak tampil di GitHub, boleh dihapus.
+4. Delapan bagian utama (Judul, Penjelasan Project, Instalasi, Alur Penggunaan, Endpoint,
+   ERD, Class Diagram, Tim Pengembang) WAJIB ada dan urutannya jangan diubah.
+-->
+
+# [Nama Project]
+
+<!-- Contoh: REST API Sistem Informasi Penjualan Warung Kepin -->
+
+> **[Nama Project]** adalah REST API yang dibangun dengan framework Laravel [versi] dan PHP 8.4 untuk Tugas Besar Praktikum Pemrograman Berorientasi Objek kelas A. API ini berfungsi untuk [jelaskan fungsi utama dalam satu atau dua kalimat]. Semua respons berupa JSON, tanpa tampilan web.
 
 ---
 
-## Prasyarat
+## Penjelasan Project
 
->Sebelum memulai instalasi, pastikan sistem Anda telah memenuhi kebutuhan berikut:
+**Aplikasi apa:** [Jelaskan sistem yang dibuat dan data apa saja yang dikelola.]
 
-- **PHP** >= 8.4 (Sesuai versi Laravel yang digunakan)
-- **Composer** (Manajer dependensi PHP)
-- **MySQL** (Database)
+**Untuk siapa:** [Siapa pengguna API ini, misalnya admin, kasir, atau aplikasi mobile yang membutuhkan backend.]
+
+**Fitur utama:**
+
+- [Fitur 1]
+- [Fitur 2]
+- [Fitur 3]
+
+**Aturan bisnis yang dijaga:**
+
+<!-- Tulis aturan yang dicek oleh aplikasi. Aturan inilah yang nanti memicu custom exception. -->
+
+1. [Contoh: stok produk tidak boleh minus saat transaksi dibuat.]
+2. [Aturan 2]
+3. [Aturan 3]
+
+### Pemenuhan Syarat Teknis
+
+<!-- Tunjukkan di mana setiap syarat ada di kode. Sebut nama class dan foldernya. -->
+
+| No | Syarat                                       | Wujud di project                                                                |
+| -- | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1  | Minimal 8 class, satu tanggung jawab         | [Daftar lapisan dan contoh class, misal Controller, Service, Repository, Model] |
+| 2  | Inheritance dan composition                  | [Class induk dan anaknya; class yang tersusun dari objek class lain]            |
+| 3  | Interface dengan minimal 2 implementasi      | [Nama interface dan dua class yang mengimplementasikannya]                      |
+| 4  | Enum dengan behavior                         | [Nama enum dan method di dalamnya]                                              |
+| 5  | Minimal 3 custom exception yang membawa data | [Nama exception dan data yang dibawanya]                                        |
+| 6  | Repository pattern dan DI lewat constructor  | [Letak binding interface, misal `app/Providers/AppServiceProvider.php`]       |
+| 7  | Minimal 8 unit test lulus                    | [Jumlah test dan foldernya, misal `tests/Unit`]                               |
+| 8  | Class diagram (PlantUML) dan ERD             | `docs/diagram/`                                                               |
+
+---
+
+## Instalasi
+
+### Prasyarat
+
+Sebelum memulai, pastikan perangkat sudah memiliki:
+
+- **PHP** >= 8.4
+- **Composer**
+- **MySQL** (melalui Laragon atau XAMPP, nyalakan dulu MySQL-nya)
 - **Git**
-
----
-
-## Panduan Instalasi
-
->Ikuti langkah-langkah berikut untuk menjalankan proyek ini di mesin lokal (Localhost).
+- **Thunder Client** (ekstensi VS Code) atau **Postman** untuk mencoba endpoint
 
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/NaufalMS29/nama-project.git
-cd nama-project
+git clone https://github.com/[username]/[nama-repository].git
+cd [nama-repository]
 ```
 
-### 2. Install Dependensi PHP (Composer)
-
->Install semua library backend laravel:
+### 2. Install Dependensi
 
 ```bash
 composer install
@@ -36,16 +81,27 @@ composer install
 
 ### 3. Konfigurasi Environment (.env)
 
->Untuk Windows:
+Untuk Windows (CMD):
 
 ```bash
 copy .env.example .env
 ```
 
->Untuk Mac/Linux:
+Untuk Mac, Linux, Git Bash, atau PowerShell:
 
 ```bash
 cp .env.example .env
+```
+
+Lalu sesuaikan koneksi database di file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=[nama_database]
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
 ### 4. Generate Application Key
@@ -56,16 +112,16 @@ php artisan key:generate
 
 ### 5. Setup Database
 
+Buat tabel sekaligus isi data dummy:
+
 ```bash
-php artisan migrate
-
-# dan seeder
-
-php artisan db:seed
-
-# atau langsung keduanya
-
 php artisan migrate --seed
+```
+
+Untuk mengosongkan database dan mengisi ulang dari awal:
+
+```bash
+php artisan migrate:fresh --seed
 ```
 
 ### 6. Jalankan Server
@@ -74,46 +130,90 @@ php artisan migrate --seed
 php artisan serve
 ```
 
+API dapat diakses di `http://localhost:8000/api/...`.
+
+### 7. Jalankan Unit Test
+
+```bash
+php artisan test
+```
+
+### 8. Import Collection API
+
+Import file `docs/collection/[nama-file-collection].json` ke Thunder Client atau Postman, lalu jalankan request secara berurutan.
+
 ---
 
-# Alur Penggunaan
+## Alur Penggunaan
 
-### 1. Akses endpoint `POST /api/login` menggunakan kredensial yang valid untuk mendapatkan **Bearer Token** autentikasi.
+<!--
+Tulis urutan memakai API dari awal sampai akhir, sebutkan endpoint di setiap langkah.
+Contoh dari project warung:
+1. Login lewat POST /api/login untuk mendapatkan Bearer Token.
+2. Kelola data produk lewat /api/produk.
+3. Catat transaksi lewat POST /api/transaksi (stok berkurang otomatis).
+4. Lihat laporan lewat GET /api/laporan.
+-->
 
-### 2. Masukkan _Bearer Token_ tersebut ke dalam _Header_ (`Authorization: Bearer <token>`) pada setiap _request_ ke endpoint yang dilindungi.
-
-### 3. Akses endpoint `/api/kategori` dan `/api/produk` untuk mengelola data barang dan mengecek ketersediaan stok.
-
-### 4. Akses endpoint `POST /api/transaksi` untuk mencatat pembelian pelanggan (stok produk akan berkurang secara otomatis).
-
-### 5. Akses endpoint `GET /api/transaksi` atau `GET /api/laporan` untuk melihat riwayat transaksi dan rekapitulasi penjualan.
+1. [Langkah 1, misal melihat data master lewat `GET /api/[resource]`.]
+2. [Langkah 2, misal menambah data lewat `POST /api/[resource]`.]
+3. [Langkah 3, misal membuat transaksi lewat `POST /api/[resource]`.]
+4. [Langkah 4, misal melihat hasil lewat `GET /api/[resource]/{id}`.]
 
 ---
 
 ## Endpoint
-| Method | URL | Deskripsi | Hasil |
-| --- | --- | --- | --- |
-| POST | `http://localhost:8000/api/login` | Autentikasi pengguna untuk mendapatkan token | `{ "status": "success", "token": "1|laravel_sanctum..." }` |
-| GET | `http://localhost:8000/api/produk` | Menampilkan semua daftar produk warung | `{ "status": "success", "data": [{ "id": 1, "nama": "Beras 5kg", "harga": 65000, "stok": 20 }] }` |
-| POST | `http://localhost:8000/api/produk` | Menambahkan data produk baru | `{ "status": "success", "message": "Produk berhasil ditambahkan", "data": { "id": 2, ... } }` |
-| PUT | `http://localhost:8000/api/produk/{id}` | Memperbarui data atau stok produk tertentu | `{ "status": "success", "message": "Produk berhasil diperbarui" }` |
-| DELETE | `http://localhost:8000/api/produk/{id}` | Menghapus data produk berdasarkan ID | `{ "status": "success", "message": "Produk berhasil dihapus" }` |
-| GET | `http://localhost:8000/api/transaksi` | Menampilkan riwayat seluruh transaksi penjualan | `{ "status": "success", "data": [{ "id": 1, "kode_transaksi": "TRX-001", "total": 130000 }] }` |
-| POST | `http://localhost:8000/api/transaksi` | Membuat transaksi penjualan baru | `{ "status": "success", "message": "Transaksi berhasil disimpan", "data": { "id": 2, ... } }` |
+
+Semua request memakai header `Accept: application/json`.
+
+<!-- Jika memakai login, tambahkan: Endpoint yang dilindungi memakai header Authorization: Bearer <token>. -->
+
+<!--
+Aturan pengisian tabel:
+- URL ditulis lengkap dengan host dan port, contoh http://localhost:8000/api/produk.
+- Kolom Hasil berisi JSON ASLI hasil copy-paste dari Thunder Client atau Postman. Jangan dikarang atau disingkat dengan "...".
+- Jika hasilnya berupa daftar yang panjang, cukup tampilkan SATU item.
+- Untuk POST, PUT, dan PATCH, tulis body request di kolom Deskripsi.
+- Tulis kode status HTTP di awal kolom Hasil, misal 200, 201, 404, 422.
+-->
+
+| Method | URL                                           | Deskripsi                                                           | Hasil                                                      |
+| ------ | --------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------- |
+| GET    | `http://localhost:8000/api/[resource]`      | Menampilkan semua [resource]                                        | **200**`[salin JSON respons asli, satu item saja]` |
+| GET    | `http://localhost:8000/api/[resource]/[id]` | Menampilkan satu [resource] berdasarkan ID                          | **200**`[salin JSON respons asli]`                 |
+| POST   | `http://localhost:8000/api/[resource]`      | Menambahkan [resource] baruBody: `[salin body JSON yang dikirim]` | **201**`[salin JSON respons asli]`                 |
+| PUT    | `http://localhost:8000/api/[resource]/[id]` | Mengubah data [resource]Body: `[salin body JSON yang dikirim]`    | **200**`[salin JSON respons asli]`                 |
+| DELETE | `http://localhost:8000/api/[resource]/[id]` | Menghapus [resource] berdasarkan ID                                 | **200**`[salin JSON respons asli]`                 |
+
+### Contoh Respons Error
+
+<!-- Tampilkan minimal satu contoh untuk setiap custom exception. -->
+
+| Kondisi                                | Method dan URL                                                   | Hasil                                         |
+| -------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------- |
+| [Contoh: data tidak ditemukan]         | GET `http://localhost:8000/api/[resource]/[id-yang-tidak-ada]` | **404**`[salin JSON respons asli]`    |
+| [Contoh: validasi gagal]               | POST `http://localhost:8000/api/[resource]`                    | **422**`[salin JSON respons asli]`    |
+| [Kondisi lain sesuai custom exception] | [Method dan URL]                                                 | **[kode]**`[salin JSON respons asli]` |
 
 ---
 
 ## ERD
+
+<!-- Nama file gambar harus sama persis dengan file di folder docs/diagram, termasuk huruf besar-kecilnya. -->
+
 ![ERD](docs/diagram/ERD_TokoKevin.png)
 
+---
 
 ## Class Diagram
+
 ![Class Diagram](docs/diagram/Class_Diagram.jpeg)
 
+---
 
 ## Tim Pengembang
-| Nama | NPM | Kontribusi |
-| --- | --- | --- |
-| Naufal | 210001001 | Backend Developer & Perancangan Database |
-| Kevin| 210001002 | Pembuatan Endpoint API & Autentikasi |
-| Zaidan | 210001003 | Testing API (Postman) & Dokumentasi |
+
+| Nama             | NPM   | Kontribusi               |
+| ---------------- | ----- | ------------------------ |
+| [Nama Anggota 1] | [NPM] | [Bagian yang dikerjakan] |
+| [Nama Anggota 2] | [NPM] | [Bagian yang dikerjakan] |
